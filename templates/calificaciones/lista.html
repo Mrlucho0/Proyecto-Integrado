@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Calificaciones{% endblock %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+  <div><h1 class="titulo">Calificaciones</h1>
+  <p class="subtitulo">Busca, ingresa, modifica o elimina las calificaciones de {{ user.corredor }}. Las de la Bolsa son de solo lectura.</p></div>
+  <div class="d-flex gap-2"><a class="btn btn-outline-secondary" href="{% url 'carga:subir' %}">Carga masiva</a>
+  <a class="btn btn-primary" href="{% url 'calificaciones:nueva' %}">+ Nueva calificación</a></div>
+</div>
+<form method="get" class="tarjeta d-flex flex-wrap gap-2 align-items-end mb-3">
+  <div><label class="form-label small fw-bold text-secondary" for="id_mercado">Mercado</label>{{ filtro.mercado }}</div>
+  <div><label class="form-label small fw-bold text-secondary" for="id_origen">Origen</label>{{ filtro.origen }}</div>
+  <div><label class="form-label small fw-bold text-secondary" for="id_anio">Año</label>{{ filtro.anio }}</div>
+  <div><label class="form-label small fw-bold text-secondary" for="id_instrumento">Instrumento</label>{{ filtro.instrumento }}</div>
+  <div class="form-check mb-2">{{ filtro.rn01 }} <label class="form-check-label small" for="id_rn01">Aplicar RN-01</label></div>
+  <button class="btn btn-primary">Buscar</button><a class="btn btn-outline-secondary" href="{% url 'calificaciones:lista' %}">Limpiar</a>
+</form>
+<p class="text-secondary small mb-1">{{ total }} resultados</p>
+{% include "calificaciones/_tabla.html" %}
+<div class="alert alert-info small">RN-01: si tu corredora tiene una calificación propia para el mismo instrumento, año y secuencia, se muestra la tuya y no la de la Bolsa. La de la Bolsa no cambia y sigue vigente para las demás corredoras.</div>
+{% endblock %}

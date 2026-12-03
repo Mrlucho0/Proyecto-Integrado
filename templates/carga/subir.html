@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1 class="titulo">Carga masiva</h1>
+<p class="subtitulo">Sube un CSV de Factores o de Montos. Primero se revisa y luego decides si confirmas.</p>
+<div class="pasos"><div class="actual">1. Subir archivo</div><div>2. Previsualizar</div><div>3. Confirmar</div></div>
+<form method="post" enctype="multipart/form-data" class="tarjeta d-flex flex-wrap gap-3 align-items-end">{% csrf_token %}
+  <div>{% with campo=form.tipo %}{% include "_campo.html" %}{% endwith %}</div>
+  <div>{% with campo=form.archivo %}{% include "_campo.html" %}{% endwith %}</div>
+  <button class="btn btn-primary mb-2">Revisar archivo</button>
+</form>
+<div class="alert alert-info small mt-3">Formato (separado por punto y coma, UTF-8):<br>
+<strong>Factores:</strong> <code>{{ formato_f }}</code><br><strong>Montos:</strong> <code>{{ formato_m }}</code></div>
+{% if cargas %}<h2 class="h6 text-primary">Tus últimas cargas</h2>
+<table class="table tabla table-sm small"><thead><tr><th>Fecha</th><th>Archivo</th><th>Tipo</th><th>Estado</th><th>Creadas</th><th>Actualizadas</th></tr></thead><tbody>
+{% for c in cargas %}<tr><td>{{ c.fecha|date:"d-m-Y H:i" }}</td><td>{{ c.nombre_archivo }}</td><td>{{ c.get_tipo_display }}</td><td>{{ c.get_estado_display }}</td><td>{{ c.creadas }}</td><td>{{ c.actualizadas }}</td></tr>{% endfor %}
+</tbody></table>{% endif %}
+{% endblock %}

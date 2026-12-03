@@ -1,0 +1,2 @@
+# Los scripts corren en contenedores Linux: se guardan con fin de línea LF también en Windows.
+* text=auto eol=lf

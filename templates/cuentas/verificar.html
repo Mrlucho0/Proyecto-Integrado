@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Verificación en dos pasos{% endblock %}
+{% block publico %}
+<div class="login tarjeta">
+  <div class="small fw-bold text-primary">PASO 2 DE 2</div>
+  <h1 class="titulo">Verificación en dos pasos</h1>
+  {% if configurar %}
+    <p class="subtitulo">Primera vez: escanea este código con Google Authenticator, Microsoft Authenticator u otra app TOTP.</p>
+    <div class="text-center mb-2"><img class="qr" src="{{ qr }}" alt="Código QR para configurar el doble factor"></div>
+  {% else %}
+    <p class="subtitulo">Ingresa el código de 6 dígitos de tu app autenticadora.</p>
+  {% endif %}
+  <form method="post">{% csrf_token %}
+    <input class="form-control codigo mb-2" name="codigo" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" required autofocus>
+    {% for e in form.codigo.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    <button class="btn btn-primary w-100 mt-2">Verificar</button>
+  </form>
+  <form method="post" action="{% url 'cuentas:salir' %}" class="mt-2 text-center">{% csrf_token %}<button class="btn btn-link btn-sm">Cancelar</button></form>
+</div>
+{% endblock %}

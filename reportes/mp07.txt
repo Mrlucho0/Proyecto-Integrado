@@ -1,0 +1,1 @@
+Se grabó; el evento quedó pendiente en el outbox con MongoDB detenido (/salud/: mongodb error) y llegó solo al volver (0 pendientes)

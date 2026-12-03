@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1 class="titulo">Eliminar calificación</h1>
+<div class="tarjeta col-md-7">
+  <p>¿Eliminar la calificación <strong>{{ c }}</strong>? Es una eliminación lógica: deja de mostrarse, pero queda en el historial y en la auditoría.</p>
+  <form method="post">{% csrf_token %}
+    <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="confirmo" data-habilita="btn-eliminar"><label class="form-check-label" for="confirmo">Confirmo que quiero eliminarla</label></div>
+    <a class="btn btn-outline-secondary" href="{% url 'calificaciones:detalle' c.pk %}">Cancelar</a>
+    <button class="btn btn-danger" id="btn-eliminar" disabled>Eliminar</button>
+  </form>
+</div>
+{% endblock %}

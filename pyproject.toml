@@ -1,0 +1,16 @@
+# Estándar de codificación: PEP 8 verificado con Ruff (estilo) y Bandit (seguridad).
+[tool.ruff]
+line-length = 135
+target-version = "py312"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "S", "DJ", "UP"]
+ignore = ["S101", "S105", "S106", "B904", "DJ001", "DJ008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "E731"]
+"config/settings_pruebas.py" = ["F403", "E402"]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]

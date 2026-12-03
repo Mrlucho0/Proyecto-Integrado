@@ -1,0 +1,21 @@
+"""Acceso a MongoDB. La aplicación solo puede insertar y leer el log (ver mongo/init-mongo.js)."""
+from django.conf import settings
+from pymongo import MongoClient
+from pymongo.errors import PyMongoError
+
+_cliente = None
+
+
+def coleccion():
+    global _cliente
+    if _cliente is None:
+        _cliente = MongoClient(settings.MONGO_URI, serverSelectionTimeoutMS=2000, tz_aware=True)
+    return _cliente[settings.MONGO_DB]["registro_auditoria"]
+
+
+def mongo_disponible() -> bool:
+    try:
+        coleccion().database.client.admin.command("ping")
+        return True
+    except PyMongoError:
+        return False

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block publico %}
+<div class="login tarjeta">
+  <div class="small fw-bold text-primary">PASO 1 DE 2</div>
+  <h1 class="titulo">Iniciar sesión</h1>
+  <p class="subtitulo">Mantenedor de Calificaciones Tributarias</p>
+  <form method="post" novalidate>{% csrf_token %}
+    <label class="form-label small fw-bold" for="id_correo">Correo</label>
+    <input class="form-control mb-2" type="email" name="correo" id="id_correo" autocomplete="username" value="{{ form.correo.value|default:'' }}" required>
+    <label class="form-label small fw-bold" for="id_clave">Contraseña</label>
+    <input class="form-control mb-3" type="password" name="clave" id="id_clave" autocomplete="current-password" required>
+    <button class="btn btn-primary w-100">Continuar</button>
+  </form>
+</div>
+{% endblock %}

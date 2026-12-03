@@ -1,0 +1,39 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Mantenedor de Calificaciones{% endblock %} · nuam</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+{% if user.is_authenticated and request.session.doble_factor_ok %}
+  <header class="barra d-flex justify-content-between align-items-center px-3 py-2">
+    <strong>Mantenedor de Calificaciones Tributarias</strong>
+    <form method="post" action="{% url 'cuentas:salir' %}" class="d-flex align-items-center gap-2 m-0">
+      {% csrf_token %}
+      <span class="ocultar-movil small">{{ user.rol }} · {{ user.correo }}{% if user.corredor %} · {{ user.corredor }}{% endif %}</span>
+      <button class="btn btn-sm btn-link p-0">Cerrar sesión</button>
+    </form>
+  </header>
+  <div class="d-flex contenedor">
+    <nav class="menu p-2" aria-label="Menú principal">
+      {% for url_name, texto in menu %}
+        {% url url_name as destino %}
+        <a href="{{ destino }}" class="{% if request.path == destino %}activo{% endif %}">{{ texto }}</a>
+      {% endfor %}
+    </nav>
+    <main class="flex-grow-1 p-3 p-md-4">
+      {% include "_mensajes.html" %}
+      {% block contenido %}{% endblock %}
+    </main>
+  </div>
+{% else %}
+  <main class="p-3">{% include "_mensajes.html" %}{% block publico %}{% endblock %}</main>
+{% endif %}
+<footer class="pie text-center py-2">Proyecto Integrado TIHV43 · Felipe Barría – Luis Sánchez · INACAP 2026</footer>
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

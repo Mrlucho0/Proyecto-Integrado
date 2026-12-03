@@ -1,0 +1,47 @@
+# Despliegue en Render (plan gratuito). El entorno local sigue usando docker-compose.yml.
+databases:
+  - name: nuam-db
+    plan: free
+    region: oregon
+    databaseName: mantenedor
+    user: mantenedor
+
+services:
+  - type: web
+    name: nuam-mantenedor
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerCommand: sh /app/docker/render.sh
+    healthCheckPath: /salud/
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: CLAVE_CIFRADO
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: localhost,127.0.0.1
+      - key: USAR_HTTPS
+        value: "True"
+      - key: SERVIR_ESTATICOS
+        value: "True"
+      - key: CARGAR_DEMO
+        value: "1"
+      - key: CLAVE_DEMO
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: MONGO_DB
+        value: auditoria
+      - key: POSTGRES_HOST
+        fromDatabase: {name: nuam-db, property: host}
+      - key: POSTGRES_PORT
+        fromDatabase: {name: nuam-db, property: port}
+      - key: POSTGRES_DB
+        fromDatabase: {name: nuam-db, property: database}
+      - key: POSTGRES_USER
+        fromDatabase: {name: nuam-db, property: user}
+      - key: POSTGRES_PASSWORD
+        fromDatabase: {name: nuam-db, property: password}

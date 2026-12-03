@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1 class="titulo">Registro de auditoría</h1>
+<p class="subtitulo">Historial de todas las acciones, guardado en MongoDB. Es solo lectura: la aplicación no tiene permiso para editarlo ni borrarlo.</p>
+<form method="get" class="tarjeta d-flex flex-wrap gap-2 align-items-end mb-3">
+  <div><label class="form-label small fw-bold text-secondary" for="accion">Acción</label>
+  <select class="form-select" name="accion" id="accion"><option value="">Todas</option>{% for a in acciones %}<option {% if a == accion %}selected{% endif %}>{{ a }}</option>{% endfor %}</select></div>
+  <div><label class="form-label small fw-bold text-secondary" for="usuario">Usuario</label><input class="form-control" name="usuario" id="usuario" value="{{ correo }}" placeholder="correo"></div>
+  <button class="btn btn-primary">Filtrar</button>
+</form>
+{% if error %}<div class="alert alert-warning">{{ error }}</div>{% endif %}
+<div class="table-responsive"><table class="table tabla table-sm small align-middle">
+<thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Calificación</th><th>Detalle</th><th class="ocultar-movil">IP</th></tr></thead><tbody>
+{% for e in eventos %}<tr><td>{{ e.fecha_hora|date:"d-m-Y H:i:s" }}</td><td>{{ e.usuario_correo|default:"sistema" }}</td><td>{{ e.accion }}</td>
+<td>{% if e.calificacion_id %}#{{ e.calificacion_id }}{% endif %}</td><td>{{ e.detalle }}{% if e.valor_anterior and e.valor_nuevo %} (valor anterior y nuevo guardados){% endif %}</td><td class="ocultar-movil">{{ e.ip|default:"—" }}</td></tr>
+{% empty %}<tr><td colspan="6" class="text-center text-secondary">Sin eventos.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

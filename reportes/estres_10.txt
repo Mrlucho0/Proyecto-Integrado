@@ -1,0 +1,5 @@
+Usuarios simultáneos: 10 · peticiones: 200 · duración: 2.3 s
+Rendimiento: 85.4 peticiones/s
+Tiempo de respuesta: promedio 0.113 s · p95 0.167 s · máximo 0.205 s
+Errores: 0 (0.0%)
+Meta RNF-05 (p95 ≤ 3 s): CUMPLE

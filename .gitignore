@@ -1,0 +1,10 @@
+.env
+.env.local
+__pycache__/
+*.pyc
+staticfiles/
+.pytest_cache/
+.ruff_cache/
+*.sqlite3
+reportes/*.csv
+state.json

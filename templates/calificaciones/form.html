@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1 class="titulo">{{ titulo }}</h1>
+<p class="subtitulo">Paso 1: datos del evento · Paso 2: montos o factores de las columnas 8 a 19.{% if desde %} Se copiaron los datos de la calificación de la Bolsa: al grabar, la tuya prevalece (RN-01).{% endif %}</p>
+<form method="post" id="form-calificacion" class="tarjeta" novalidate>{% csrf_token %}
+  {% for e in form.non_field_errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+  <div class="row g-2">
+    <div class="col-md-4">{% with campo=form.instrumento %}{% include "_campo.html" %}{% endwith %}</div>
+    <div class="col-md-4">{% with campo=form.secuencia_evento %}{% include "_campo.html" %}{% endwith %}</div>
+    <div class="col-md-4">{% with campo=form.anio %}{% include "_campo.html" %}{% endwith %}</div>
+    <div class="col-md-4">{% with campo=form.fecha_pago %}{% include "_campo.html" %}{% endwith %}</div>
+    <div class="col-md-4">{% with campo=form.dividendo %}{% include "_campo.html" %}{% endwith %}</div>
+    <div class="col-md-4">{% with campo=form.descripcion %}{% include "_campo.html" %}{% endwith %}</div>
+  </div>
+  <div class="my-2"><span class="small fw-bold text-secondary me-2">Ingreso:</span>
+    {% for r in form.metodo %}<span class="form-check form-check-inline">{{ r.tag }} <label class="form-check-label" for="{{ r.id_for_label }}">{{ r.choice_label }}</label></span>{% endfor %}
+  </div>
+  <h2 class="h6 text-primary mt-2" id="etiqueta-valores">Factores por columna</h2>
+  <div class="row g-2">
+    {% for campo in form.campos_columna %}<div class="col-6 col-md-2">{% include "_campo.html" %}</div>{% endfor %}
+  </div>
+  <div id="aviso-suma" class="alert mt-2" role="status"></div>
+  <div class="text-end">
+    <a class="btn btn-outline-secondary" href="{% if c %}{% url 'calificaciones:detalle' c.pk %}{% else %}{% url 'calificaciones:lista' %}{% endif %}">Cancelar</a>
+    <button class="btn btn-primary">Grabar</button>
+  </div>
+</form>
+{% endblock %}

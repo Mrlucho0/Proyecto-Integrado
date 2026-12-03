@@ -1,0 +1,71 @@
+# Entorno completo del mantenedor: Nginx (HTTPS) → Django/Gunicorn → PostgreSQL + MongoDB, y el worker de auditoría.
+# Uso: copiar .env.example a .env, completar las claves y ejecutar `docker compose up -d --build`.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [datos_postgres:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_APP_USER: ${MONGO_APP_USER}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD}
+    volumes:
+      - datos_mongo:/data/db
+      - ./mongo/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  web:
+    build: .
+    env_file: .env
+    environment:
+      EJECUTAR_MIGRACIONES: "1"
+      POSTGRES_HOST: db
+      MONGO_URI: mongodb://${MONGO_APP_USER}:${MONGO_APP_PASSWORD}@mongo:27017/auditoria?authSource=auditoria
+    volumes: [estaticos:/app/staticfiles]
+    depends_on:
+      db: {condition: service_healthy}
+      mongo: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen(urllib.request.Request('http://localhost:8000/salud/', headers={'X-Forwarded-Proto': 'https'}))"]
+      interval: 15s
+      retries: 5
+    restart: unless-stopped
+
+  worker:
+    build: .
+    command: ["python", "manage.py", "enviar_auditoria", "--continuo"]
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      MONGO_URI: mongodb://${MONGO_APP_USER}:${MONGO_APP_PASSWORD}@mongo:27017/auditoria?authSource=auditoria
+    depends_on:
+      web: {condition: service_started}
+    restart: unless-stopped
+
+  nginx:
+    build: ./nginx
+    ports: ["443:443", "80:80"]
+    volumes: [estaticos:/app/staticfiles:ro]
+    depends_on: [web]
+    restart: unless-stopped
+
+volumes:
+  datos_postgres:
+  datos_mongo:
+  estaticos:

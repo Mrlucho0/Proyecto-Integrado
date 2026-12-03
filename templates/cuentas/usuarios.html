@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-start">
+  <div><h1 class="titulo">Usuarios y roles</h1>
+  <p class="subtitulo">Cada usuario tiene un rol y, si es corredor o analista, una corredora. El doble factor es obligatorio.</p></div>
+  <a class="btn btn-primary" href="{% url 'cuentas:crear_usuario' %}">+ Nuevo usuario</a>
+</div>
+<div class="table-responsive"><table class="table tabla table-sm align-middle">
+<thead><tr><th>Nombre</th><th class="ocultar-movil">Correo</th><th>Rol</th><th class="ocultar-movil">Corredora</th><th>Doble factor</th><th>Estado</th><th>Acciones</th></tr></thead>
+<tbody>
+{% for u in usuarios %}
+<tr><td>{{ u.nombre }}</td><td class="ocultar-movil">{{ u.correo }}</td><td>{{ u.rol }}</td><td class="ocultar-movil">{{ u.corredor|default:"nuam" }}</td>
+<td>{% if u.totp_confirmado %}<span class="estado-ok">Configurado</span>{% else %}<span class="estado-error">Pendiente</span>{% endif %}</td>
+<td>{% if u.bloqueado %}<span class="estado-error">Bloqueado ({{ u.intentos_fallidos }} intentos)</span>{% else %}Activo{% endif %}</td>
+<td class="d-flex gap-1">
+  {% if u.bloqueado %}<form method="post" action="{% url 'cuentas:desbloquear' u.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-primary">Desbloquear</button></form>{% endif %}
+  {% if u.totp_confirmado %}<form method="post" action="{% url 'cuentas:reiniciar_2fa' u.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary">Reiniciar 2FA</button></form>{% endif %}
+</td></tr>
+{% endfor %}
+</tbody></table></div>
+<div class="alert alert-info small">Segregación de funciones: el administrador gestiona usuarios y parámetros, pero no puede crear ni modificar calificaciones.</div>
+{% endblock %}

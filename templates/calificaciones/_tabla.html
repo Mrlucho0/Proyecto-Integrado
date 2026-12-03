@@ -1,0 +1,24 @@
+<div class="table-responsive"><table class="table tabla table-sm align-middle">
+<thead><tr><th>Instrumento</th><th class="ocultar-movil">Mercado</th><th>Secuencia</th><th>Año</th><th class="ocultar-movil">Fecha pago</th>
+<th class="text-end">Dividendo</th><th class="text-end ocultar-movil">Suma factores</th><th>Origen</th><th class="ocultar-movil">Corredora</th><th class="ocultar-movil">Últ. modificación</th><th></th></tr></thead>
+<tbody>
+{% for c in pagina %}
+<tr>
+  <td>{{ c.instrumento.nemotecnico }}</td><td class="ocultar-movil">{{ c.instrumento.get_mercado_display }}</td>
+  <td>{{ c.secuencia_evento }}</td><td>{{ c.anio }}</td><td class="ocultar-movil">{{ c.fecha_pago|date:"d-m-Y" }}</td>
+  <td class="num">{{ c.dividendo|default_if_none:"—" }}</td><td class="num ocultar-movil">{{ c.suma|floatformat:8 }}</td>
+  <td><span class="origen origen-{{ c.origen }}">{{ c.get_origen_display }}</span></td>
+  <td class="ocultar-movil">{{ c.corredor|default:"Bolsa" }}</td>
+  <td class="ocultar-movil">{{ c.fecha_ultima_modificacion|date:"d-m-Y H:i" }}</td>
+  <td><a href="{% url 'calificaciones:detalle' c.pk %}">Ver</a></td>
+</tr>
+{% empty %}<tr><td colspan="11" class="text-center text-secondary py-3">No hay calificaciones con esos filtros.</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% if pagina.paginator.num_pages > 1 %}
+<nav class="d-flex gap-2 align-items-center small">
+  {% if pagina.has_previous %}<a class="btn btn-sm btn-outline-secondary" href="?{{ query }}&pagina={{ pagina.previous_page_number }}">Anterior</a>{% endif %}
+  Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}
+  {% if pagina.has_next %}<a class="btn btn-sm btn-outline-secondary" href="?{{ query }}&pagina={{ pagina.next_page_number }}">Siguiente</a>{% endif %}
+</nav>
+{% endif %}

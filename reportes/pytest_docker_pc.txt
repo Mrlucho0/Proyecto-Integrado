@@ -1,0 +1,87 @@
+﻿ Container nuam-mantenedor-web-run-f1121eab2119 Creating 
+ Container nuam-mantenedor-web-run-f1121eab2119 Created 
+Python 3.12.16
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.1.1, pluggy-1.7.0 -- /usr/local/bin/python3.12
+django: version: 5.2.19, settings: config.settings_pruebas (from ini)
+rootdir: /pruebas
+configfile: pytest.ini
+testpaths: tests
+plugins: django-4.14.0, platformdirs-4.14.9
+collecting ... collected 57 items
+
+tests/test_funcionales.py::test_f01_hu01_crear_buscar_y_editar PASSED    [  1%]
+tests/test_funcionales.py::test_f02_hu02_carga_csv_con_previsualizacion PASSED [  3%]
+tests/test_funcionales.py::test_f03_hu03_calculo_por_monto PASSED        [  5%]
+tests/test_funcionales.py::test_f04_hu03_suma_mayor_a_1_no_se_graba PASSED [  7%]
+tests/test_funcionales.py::test_f05_hu04_admin_desbloquea_y_reinicia_2fa PASSED [  8%]
+tests/test_funcionales.py::test_f06_hu05_auditor_ve_el_log_en_mongodb PASSED [ 10%]
+tests/test_funcionales.py::test_f07_hu06_exportar_anio_anterior PASSED   [ 12%]
+tests/test_funcionales.py::test_f08_hu07_crear_propia_desde_la_bolsa PASSED [ 14%]
+tests/test_seguridad.py::test_s01_sin_sesion_redirige_al_login PASSED    [ 15%]
+tests/test_seguridad.py::test_s02_la_contrasena_sola_no_basta PASSED     [ 17%]
+tests/test_seguridad.py::test_s03_mensaje_generico_no_revela_si_el_correo_existe PASSED [ 19%]
+tests/test_seguridad.py::test_s04_bloqueo_al_quinto_intento_fallido PASSED [ 21%]
+tests/test_seguridad.py::test_s05_codigo_totp_incorrecto_cuenta_como_intento PASSED [ 22%]
+tests/test_seguridad.py::test_s06_secreto_totp_cifrado_y_clave_con_argon2 PASSED [ 24%]
+tests/test_seguridad.py::test_s07_idor_corredora_ajena_responde_404 PASSED [ 26%]
+tests/test_seguridad.py::test_s08_calificacion_de_la_bolsa_no_se_edita_ni_elimina PASSED [ 28%]
+tests/test_seguridad.py::test_s09_matriz_de_roles[admin-/calificaciones/-403] PASSED [ 29%]
+tests/test_seguridad.py::test_s09_matriz_de_roles[auditor-/calificaciones/nueva/-403] PASSED [ 31%]
+tests/test_seguridad.py::test_s09_matriz_de_roles[corredor-/usuarios/-403] PASSED [ 33%]
+tests/test_seguridad.py::test_s09_matriz_de_roles[analista-/auditoria/-403] PASSED [ 35%]
+tests/test_seguridad.py::test_s09_matriz_de_roles[auditor-/auditoria/-200] PASSED [ 36%]
+tests/test_seguridad.py::test_s09_matriz_de_roles[admin-/usuarios/-200] PASSED [ 38%]
+tests/test_seguridad.py::test_s10_xss_el_texto_se_escapa PASSED          [ 40%]
+tests/test_seguridad.py::test_s11_csrf_post_sin_token_se_rechaza PASSED  [ 42%]
+tests/test_seguridad.py::test_s12_cabeceras_de_seguridad PASSED          [ 43%]
+tests/test_seguridad.py::test_s13_politica_de_contrasenas PASSED         [ 45%]
+tests/test_seguridad.py::test_s14_sesion_expira_por_inactividad PASSED   [ 47%]
+tests/test_seguridad.py::test_s15_inyeccion_sql_en_filtro_se_trata_como_texto PASSED [ 49%]
+tests/test_unitarias.py::test_u01_suma_exactamente_1_es_valida PASSED    [ 50%]
+tests/test_unitarias.py::test_u02_suma_1_00000001_se_rechaza PASSED      [ 52%]
+tests/test_unitarias.py::test_u03_ocho_decimales_si_nueve_no PASSED      [ 54%]
+tests/test_unitarias.py::test_u04_factor_negativo_o_mayor_a_1 PASSED     [ 56%]
+tests/test_unitarias.py::test_u05_texto_no_numerico PASSED               [ 57%]
+tests/test_unitarias.py::test_u06_monto_calculado_desde_factor PASSED    [ 59%]
+tests/test_unitarias.py::test_u07_por_monto_redondea_a_8_decimales PASSED [ 61%]
+tests/test_unitarias.py::test_u08_por_monto_con_dividendo_cero PASSED    [ 63%]
+tests/test_unitarias.py::test_u09_montos_que_superan_el_dividendo PASSED [ 64%]
+tests/test_unitarias.py::test_u10_regla_tributaria_vigente_cambia_el_calculo PASSED [ 66%]
+tests/test_unitarias.py::test_u11_validacion_del_archivo[<lambda>-Solo se aceptan archivos .csv] PASSED [ 68%]
+tests/test_unitarias.py::test_u11_validacion_del_archivo[<lambda>-Encabezados incorrectos] PASSED [ 70%]
+tests/test_unitarias.py::test_u11_validacion_del_archivo[<lambda>-no tiene registros] PASSED [ 71%]
+tests/test_unitarias.py::test_u11_validacion_del_archivo[<lambda>-UTF-8] PASSED [ 73%]
+tests/test_unitarias.py::test_u12_archivo_de_5mb_mas_1_byte PASSED       [ 75%]
+tests/test_unitarias.py::test_u13_cada_error_indica_fila_y_motivo PASSED [ 77%]
+tests/test_unitarias.py::test_u14_fila_con_columnas_faltantes PASSED     [ 78%]
+tests/test_unitarias.py::test_u15_neutraliza_formulas_al_exportar PASSED [ 80%]
+tests/test_integracion.py::test_i01_disparador_rechaza_suma_mayor_a_1_aunque_se_escriba_directo_en_la_base PASSED [ 82%]
+tests/test_integracion.py::test_i02_check_de_la_base_rechaza_secuencia_10000 PASSED [ 84%]
+tests/test_integracion.py::test_i03_llave_unica_una_de_la_bolsa_y_una_por_corredora PASSED [ 85%]
+tests/test_integracion.py::test_i04_rn01_la_propia_prevalece_y_la_bolsa_sigue_para_las_demas PASSED [ 87%]
+tests/test_integracion.py::test_i05_modificar_guarda_version_y_auditoria_con_valor_anterior PASSED [ 89%]
+tests/test_integracion.py::test_i06_eliminacion_logica PASSED            [ 91%]
+tests/test_integracion.py::test_i07_bolsa_es_solo_lectura_en_la_capa_de_negocio PASSED [ 92%]
+tests/test_integracion.py::test_i08_carga_confirmada_crea_o_actualiza_en_una_transaccion PASSED [ 94%]
+tests/test_integracion.py::test_i09_carga_con_dato_invalido_no_aplica_nada PASSED [ 96%]
+tests/test_integracion.py::test_i10_outbox_envia_a_mongodb_y_no_duplica PASSED [ 98%]
+tests/test_integracion.py::test_i11_si_mongodb_esta_caido_el_evento_espera_y_no_se_pierde PASSED [100%]
+
+-------------- generated xml file: /pruebas/reportes/junit_pc.xml --------------
+============================= 57 passed in 17.53s ==============================
+--- RUFF
+All checks passed!
+--- BANDIT
+[manager]	WARNING	Test in comment: datos is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: de is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: demostraci is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: n is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: datos is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: de is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: prueba is not a test name or id, ignoring
+bandit_exit=0
+--- PIPAUDIT
+No known vulnerabilities found
+--- DEPLOY
+System check identified no issues (0 silenced).

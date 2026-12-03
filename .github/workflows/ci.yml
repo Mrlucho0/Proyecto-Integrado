@@ -1,0 +1,47 @@
+# Integración continua: se ejecutan las pruebas y los análisis de seguridad en cada pull request hacia main
+# (y en develop cuando el proyecto ya está completo). No se acepta un cambio con este flujo en rojo.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: mantenedor
+          POSTGRES_PASSWORD: clave_ci_123
+          POSTGRES_DB: mantenedor
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U mantenedor" --health-interval 5s --health-retries 10
+    env:
+      POSTGRES_PASSWORD: clave_ci_123
+      POSTGRES_HOST: localhost
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Estilo (PEP 8 con Ruff)
+        run: ruff check .
+      - name: Análisis estático de seguridad (Bandit)
+        run: bandit -r . -c pyproject.toml -q
+      - name: Dependencias con vulnerabilidades conocidas (pip-audit)
+        run: pip-audit -r requirements.txt
+      - name: Pruebas (unitarias, integración, seguridad y funcionales)
+        run: pytest -v
+      - name: Configuración de despliegue segura
+        env:
+          DJANGO_SECRET_KEY: ${{ github.run_id }}-clave-de-ci-larga-y-aleatoria-para-check-deploy-0123456789
+          CLAVE_CIFRADO: q8bUoS8lBLiQqFqhkTldxv8UOg0J1Y0d8yq3Zw0kVQE=
+          DJANGO_DEBUG: "False"
+        run: python manage.py check --deploy --fail-level WARNING

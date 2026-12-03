@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1 class="titulo">Nuevo usuario</h1>
+<p class="subtitulo">La contraseña debe tener al menos 12 caracteres y no puede ser una contraseña común.</p>
+<form method="post" class="tarjeta col-md-6">{% csrf_token %}
+  {% for e in form.non_field_errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+  {% for campo in form %}{% include "_campo.html" %}{% endfor %}
+  <a class="btn btn-outline-secondary" href="{% url 'cuentas:usuarios' %}">Cancelar</a>
+  <button class="btn btn-primary">Crear usuario</button>
+</form>
+{% endblock %}

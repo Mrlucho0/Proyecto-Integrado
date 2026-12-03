@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1 class="titulo">Parámetros tributarios</h1>
+<p class="subtitulo">Cada parámetro tiene vigencia: un cambio normativo se registra con su fecha y el MotorCalculo usa el valor vigente, sin reprogramar.</p>
+<div class="row g-3">
+<div class="col-lg-7"><table class="table tabla table-sm">
+<thead><tr><th>Parámetro</th><th>Valor</th><th>Vigente desde</th><th>Hasta</th><th>Descripción</th></tr></thead><tbody>
+{% for r in reglas %}<tr><td>{{ r.clave }}</td><td>{{ r.valor }}</td><td>{{ r.vigente_desde|date:"d-m-Y" }}</td><td>{{ r.vigente_hasta|date:"d-m-Y"|default:"vigente" }}</td><td>{{ r.descripcion }}</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="col-lg-5"><form method="post" class="tarjeta">{% csrf_token %}
+  <h2 class="h6 text-primary">Registrar nuevo valor</h2>
+  {% for e in form.non_field_errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+  {% for campo in form %}{% include "_campo.html" %}{% endfor %}
+  <button class="btn btn-primary">Registrar</button>
+</form></div>
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+Archivo: carga_10000.csv (594 KB, 10000 registros)
+Validación y previsualización: 0.7 s · registros válidos: 10000
+Confirmación (grabado + versiones + auditoría): 3.3 s · respuesta HTTP 302
+Total: 4.0 s · Meta RNF-10 (≤ 120 s): CUMPLE

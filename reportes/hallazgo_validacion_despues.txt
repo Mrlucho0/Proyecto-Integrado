@@ -1,0 +1,1 @@
+DESPUES: 10000 filas, 0.3 s, 2 consultas SQL, validos 10000

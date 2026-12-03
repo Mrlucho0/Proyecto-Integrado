@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+  <div><h1 class="titulo">{{ c.instrumento.nemotecnico }} · secuencia {{ c.secuencia_evento }} · {{ c.anio }}</h1>
+  <p class="subtitulo"><span class="origen origen-{{ c.origen }}">{{ c.get_origen_display }}</span> · {{ c.corredor|default:"Publicada por la Bolsa (solo lectura)" }}</p></div>
+  <div class="d-flex gap-2">
+    {% if puede_editar %}
+      <a class="btn btn-primary" href="{% url 'calificaciones:editar' c.pk %}">Editar</a>
+      <a class="btn btn-outline-danger" href="{% url 'calificaciones:eliminar' c.pk %}">Eliminar</a>
+    {% elif c.es_bolsa and user.corredor %}
+      <a class="btn btn-primary" href="{% url 'calificaciones:nueva_desde' c.pk %}">Crear calificación propia (RN-01)</a>
+    {% endif %}
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-5"><div class="tarjeta">
+    <h2 class="h6 text-primary">Datos del evento (PostgreSQL)</h2>
+    <dl class="row small mb-0">
+      <dt class="col-6">Mercado</dt><dd class="col-6">{{ c.instrumento.get_mercado_display }}</dd>
+      <dt class="col-6">Fecha de pago</dt><dd class="col-6">{{ c.fecha_pago|date:"d-m-Y" }}</dd>
+      <dt class="col-6">Dividendo</dt><dd class="col-6 num text-start">{{ c.dividendo|default_if_none:"—" }}</dd>
+      <dt class="col-6">Método</dt><dd class="col-6">{{ c.get_metodo_display }}</dd>
+      <dt class="col-6">Descripción</dt><dd class="col-6">{{ c.descripcion|default:"—" }}</dd>
+      <dt class="col-6">Última modificación</dt><dd class="col-6">{{ c.fecha_ultima_modificacion|date:"d-m-Y H:i" }}</dd>
+    </dl>
+  </div></div>
+  <div class="col-lg-7"><div class="tarjeta">
+    <h2 class="h6 text-primary">Factores (columnas 8 a 19)</h2>
+    <table class="table table-sm small mb-0"><thead><tr><th>Columna</th><th class="text-end">Monto</th><th class="text-end">Factor</th></tr></thead><tbody>
+    {% for v in valores %}<tr><td>{{ v.columna }}</td><td class="num">{{ v.monto|default_if_none:"—" }}</td><td class="num">{{ v.factor }}</td></tr>{% endfor %}
+    <tr class="fw-bold"><td>Suma</td><td></td><td class="num">{{ c.suma_factores|floatformat:8 }}</td></tr>
+    </tbody></table>
+  </div></div>
+</div>
+<div class="row g-3 mt-1">
+  <div class="col-lg-5"><div class="tarjeta">
+    <h2 class="h6 text-primary">Versiones (PostgreSQL)</h2>
+    <ul class="small mb-0">{% for v in versiones %}<li>Versión {{ v.numero }} · {{ v.creada_en|date:"d-m-Y H:i" }}{% if v.vigente %} · <strong>vigente</strong>{% endif %}</li>{% empty %}<li>Sin versiones</li>{% endfor %}</ul>
+  </div></div>
+  <div class="col-lg-7"><div class="tarjeta">
+    <h2 class="h6 text-primary">Historial de cambios (MongoDB)</h2>
+    {% if error_historial %}<div class="alert alert-warning small">{{ error_historial }}</div>{% endif %}
+    <ul class="small mb-0">{% for e in historial %}<li>{{ e.fecha_hora|date:"d-m-Y H:i:s" }} · {{ e.accion }} · {{ e.usuario_correo|default:"sistema" }}</li>{% empty %}<li>Sin eventos registrados todavía (el envío a MongoDB tarda hasta 5 s).</li>{% endfor %}</ul>
+  </div></div>
+</div>
+<a class="btn btn-link mt-2" href="{% url 'calificaciones:lista' %}">← Volver</a>
+{% endblock %}

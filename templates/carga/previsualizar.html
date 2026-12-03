@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1 class="titulo">Carga masiva: previsualización</h1>
+<p class="subtitulo">Archivo <strong>{{ carga.nombre_archivo }}</strong> ({{ carga.get_tipo_display }}). Todavía no se ha modificado ninguna calificación.</p>
+<div class="pasos"><div class="hecho">1. Subir archivo ✓</div><div class="{% if carga.estado == 'PREVISUALIZADA' %}actual{% else %}hecho{% endif %}">2. Previsualizar</div><div>3. Confirmar</div></div>
+<div class="row g-2 mb-3 text-center">
+  <div class="col"><div class="tarjeta">Registros<div class="fs-3 fw-bold">{{ carga.total_registros }}</div></div></div>
+  <div class="col"><div class="tarjeta estado-ok">Válidos<div class="fs-3">{{ n_validos }}</div></div></div>
+  <div class="col"><div class="tarjeta estado-error">Con error<div class="fs-3">{{ n_errores }}</div></div></div>
+</div>
+{% if n_errores %}
+<div class="alert alert-danger small">{{ n_errores }} registros no se cargarán. Puedes corregir el archivo y subirlo de nuevo, o confirmar solo los válidos.</div>
+<table class="table tabla table-sm small"><thead><tr><th>Fila</th><th>Instrumento</th><th>Motivo</th><th>Estado</th></tr></thead><tbody>
+{% for e in errores %}<tr><td>{{ e.fila }}</td><td>{{ e.instrumento }}</td><td>{{ e.motivo }}</td><td><span class="estado-error">Error</span></td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+{% if muestra %}<h2 class="h6 text-primary">Muestra de registros válidos</h2>
+<table class="table tabla table-sm small"><thead><tr><th>Fila</th><th>Instrumento</th><th>Secuencia</th><th>Año</th><th class="text-end">Suma factores</th><th>Estado</th></tr></thead><tbody>
+{% for r in muestra %}<tr><td>{{ r.fila }}</td><td>{{ r.nemotecnico }}</td><td>{{ r.secuencia_evento }}</td><td>{{ r.anio }}</td><td class="num">{{ r.suma }}</td><td><span class="estado-ok">Válido</span></td></tr>{% endfor %}
+</tbody></table>{% endif %}
+{% if carga.estado == "PREVISUALIZADA" %}
+<div class="d-flex gap-2 justify-content-end">
+  <form method="post" action="{% url 'carga:cancelar' carga.pk %}">{% csrf_token %}<button class="btn btn-outline-secondary">Cancelar carga</button></form>
+  {% if n_validos %}<form method="post" action="{% url 'carga:confirmar' carga.pk %}">{% csrf_token %}<button class="btn btn-primary">Confirmar {{ n_validos }} válidos</button></form>{% endif %}
+</div>
+{% else %}<div class="alert alert-secondary">Esta carga ya está {{ carga.get_estado_display|lower }}.</div>{% endif %}
+{% endblock %}
