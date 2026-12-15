@@ -1,5 +1,5 @@
 # Dependencias con versión fija (reproducible y auditable con pip-audit)
-Django==5.2.19
+Django==5.2.20
 psycopg[binary]==3.3.9
 pymongo==4.20.2
 argon2-cffi==25.1.0
