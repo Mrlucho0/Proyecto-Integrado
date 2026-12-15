@@ -9,7 +9,8 @@ _cliente = None
 def coleccion():
     global _cliente
     if _cliente is None:
-        _cliente = MongoClient(settings.MONGO_URI, serverSelectionTimeoutMS=2000, tz_aware=True)
+        # 4 s: en Render la base está en otra región; bajo los 5 s del chequeo de salud.
+        _cliente = MongoClient(settings.MONGO_URI, serverSelectionTimeoutMS=4000, tz_aware=True)
     return _cliente[settings.MONGO_DB]["registro_auditoria"]
 
 
