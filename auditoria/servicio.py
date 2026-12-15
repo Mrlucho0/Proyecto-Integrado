@@ -5,7 +5,7 @@ from datetime import datetime
 from django.db import transaction
 from django.utils import timezone
 from pymongo import DESCENDING
-from pymongo.errors import PyMongoError, ServerSelectionTimeoutError
+from pymongo.errors import PyMongoError
 
 from .models import OutboxAuditoria
 from .mongo import coleccion
@@ -64,10 +64,7 @@ def enviar_pendientes(lote=500) -> int:
         except PyMongoError as error:
             # Si un documento ya existía (reintento), el índice único outbox_id lo rechaza: se da por enviado.
             if "E11000" not in str(error):
-                # El detalle solo se anota si no se encontró el servidor: nombra equipos, nunca la contraseña.
-                detalle = str(error)[:400] if isinstance(error, ServerSelectionTimeoutError) else ""
-                log.warning("MongoDB no disponible, los eventos quedan pendientes: %s %s",
-                            error.__class__.__name__, detalle)
+                log.warning("MongoDB no disponible, los eventos quedan pendientes: %s", error.__class__.__name__)
                 return 0
         OutboxAuditoria.objects.filter(id__in=[p.id for p in pendientes]).update(enviado=True)
         enviados = len(pendientes)
