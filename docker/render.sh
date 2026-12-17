@@ -11,6 +11,11 @@ if [ "$CARGAR_DEMO" = "1" ]; then
   python manage.py datos_demo
 fi
 
+# Interruptor de un solo uso: reinicia las claves de los usuarios demo y muestra la nueva en el registro.
+if [ "$RESET_CLAVES" = "1" ]; then
+  python manage.py reiniciar_claves
+fi
+
 # El plan gratuito no incluye workers: se ejecuta en segundo plano y se reinicia si termina.
 (while true; do python manage.py enviar_auditoria --continuo || true; sleep 10; done) &
 
